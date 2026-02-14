@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROAVA Coffee | Roasted Aviation Coffee</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+•⁠  ⁠{ margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background:#0f1a14;
+  color:white;
+  font-family:'Inter',sans-serif;
+}
+
+/* INTRO */
+.intro {
+  position:fixed;
+  width:100%;
+  height:100vh;
+  background:#0f1a14;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  animation:introFade 3.5s forwards;
+}
+
+.intro img {
+  width:100vw;
+  height:100vh;
+  object-fit:contain;
+  opacity:0;
+  animation:logoAppear 1.5s ease forwards;
+}
+
+@keyframes logoAppear {
+  from {opacity:0; transform:scale(0.96);}
+  to {opacity:1; transform:scale(1);}
+}
+
+@keyframes introFade {
+  0%{opacity:1;}
+  80%{opacity:1;}
+  100%{opacity:0; visibility:hidden;}
+}
+
+/* STICKY HEADER */
+.header {
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  font-family:'Cormorant Garamond', serif;
+  font-size:18px;
+  letter-spacing:6px;
+  opacity:0;
+  transition:0.4s ease;
+  z-index:1000;
+}
+
+.header.visible {
+  opacity:0.85;
+}
+
+/* HERO */
+.hero {
+  position:relative;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.hero-logo-bg {
+  position:absolute;
+  width:65vw;
+  max-width:700px;
+  opacity:0.05;
+}
+
+.hero-content h1 {
+  font-family:'Cormorant Garamond', serif;
+  font-size:54px;
+  letter-spacing:6px;
+}
+
+.aviation-line {
+  margin-top:26px;
+  font-size:13px;
+  letter-spacing:5px;
+  opacity:0.55;
+}
+
+.origins-mini {
+  position:absolute;
+  bottom:60px;
+  width:100%;
+  text-align:center;
+  letter-spacing:3px;
+  font-size:14px;
+  opacity:0.6;
+}
+
+/* FLIGHT ORIGINS */
+.origins-section {
+  padding:140px 20px;
+  text-align:center;
+  background:#0c1511;
+}
+
+.origins-section h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px;
+  margin-bottom:70px;
+}
+
+.origin-grid {
+  display:flex;
+  justify-content:center;
+  gap:60px;
+  flex-wrap:wrap;
+}
+
+.origin-card {
+  width:300px;
+  padding:50px 30px;
+  border:1px solid rgba(255,255,255,0.15);
+}
+
+/* STORY */
+.story {
+  padding:140px 20px;
+  text-align:center;
+}
+
+.story h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:34px;
+  margin-bottom:30px;
+}
+
+.story p {
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;
+  max-width:720px;
+  margin:18px auto;
+  line-height:1.8;
+}
+
+.story-signature {
+  margin-top:40px;
+  font-style:italic;
+  opacity:0.7;
+}
+
+/* FLIGHT ROAST SERIES */
+.shop {
+  padding:140px 20px;
+  background:#0c1511;
+  text-align:center;
+}
+
+.shop h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:34px;
+}
+
+.shop-subtitle {
+  margin:10px 0 40px;
+  font-size:14px;
+  letter-spacing:2px;
+  opacity:0.6;
+}
+
+/* PACKAGE SPOTLIGHT */
+.package-wrapper {
+  position:relative;
+  margin:80px 0 100px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.package-bg {
+  position:absolute;
+  width:420px;
+  opacity:0.035;
+  pointer-events:none;
+}
+
+.package-main {
+  position:relative;
+  width:260px;
+  max-width:80%;
+  transition:transform 0.6s ease;
+}
+
+.package-main:hover {
+  transform:translateY(-6px);
+}
+
+/* PRODUCTS */
+.product-grid {
+  display:flex;
+  justify-content:center;
+  gap:60px;
+  flex-wrap:wrap;
+}
+
+.product {
+  width:260px;
+  padding:40px 30px;
+  border:1px solid rgba(255,255,255,0.15);
+}
+
+.origin-label {
+  font-size:12px;
+  letter-spacing:3px;
+  opacity:0.5;
+  margin-bottom:10px;
+}
+
+.product h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;
+}
+
+.signature-line {
+  margin-top:60px;
+  font-size:12px;
+  letter-spacing:6px;
+  opacity:0.5;
+}
+
+/* FOOTER */
+footer {
+  text-align:center;
+  padding:40px;
+  font-size:13px;
+  opacity:0.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- STICKY HEADER -->
+<div class="header" id="header">ROAVA</div>
+
+<!-- INTRO -->
+<div class="intro">
+  <img src="logo.png" alt="ROAVA Logo">
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <img src="logo.png" class="hero-logo-bg">
+  <div class="hero-content">
+    <h1>ROASTED AVIATION COFFEE</h1>
+    <p class="aviation-line">Aviate. Navigate. Coffeinate.</p>
+  </div>
+  <div class="origins-mini">BALI — ETHIOPIA</div>
+</section>
+
+<!-- FLIGHT ORIGINS -->
+<section class="origins-section">
+  <h2>FLIGHT ORIGINS</h2>
+
+  <div class="origin-grid">
+    <div class="origin-card">
+      <h3>BALI</h3>
+      <p>Low altitude roast</p>
+      <span>Chocolate • Tropical</span>
+    </div>
+
+    <div class="origin-card">
+      <h3>ETHIOPIA</h3>
+      <p>High altitude beans</p>
+      <span>Floral • Citrus</span>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <h2>THE ROAVA STORY</h2>
+
+  <p>
+    ROAVA Coffee was born above the clouds — between time zones,
+    long flights, and quiet moments before landing.
+  </p>
+
+  <p>
+    Created by an aviator in search of the perfect cup,
+    ROAVA reflects the discipline of aviation and the calm found in coffee.
+  </p>
+
+  <p>
+    Balanced, intentional, and crafted for those who are always moving,
+    yet know the value of pause.
+  </p>
+
+  <p class="story-signature">
+    Crafted for those who never stay grounded.
+  </p>
+</section>
+
+<!-- FLIGHT ROAST SERIES -->
+<section class="shop">
+  <h2>FLIGHT ROAST SERIES</h2>
+  <p class="shop-subtitle">
+    Single origin coffees inspired by altitude, origin, and movement.
+  </p>
+
+  <div class="package-wrapper">
+    <img src="logo.png" class="package-bg">
+    <img src="package.png" class="package-main">
+  </div>
+
+  <div class="product-grid">
+    <div class="product">
+      <div class="origin-label">ORIGIN 01</div>
+      <h3>BALI</h3>
+      <span>Chocolate • Tropical</span>
+    </div>
+
+    <div class="product">
+      <div class="origin-label">ORIGIN 02</div>
+      <h3>ETHIOPIA</h3>
+      <span>Floral • Citrus</span>
+    </div>
+  </div>
+
+  <div class="signature-line">
+    A V I A T E · N A V I G A T E · C O F F E I N A T E
+  </div>
+</section>
+
+<footer>
+©️ 2025 ROAVA Coffee. All rights reserved.
+</footer>
+
+<script>
+const header = document.getElementById("header");
+
+window.addEventListener("scroll", () => {
+  if(window.scrollY > 200){
+    header.classList.add("visible");
+  } else {
+    header.classList.remove("visible");
+  }
+});
+</script>
+
+</body>
+</html>
